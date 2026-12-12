@@ -22,45 +22,49 @@
 		],
 		"rules": [
 			{
+				"server": "dns_all",
 				"inbound": [
 					"trojan",
 					"vless",
 					"vmess"
-				],
-				"server": "dns_all"
+				]
 			}
 		],
 		"final": "dns_resolver",
 		"strategy": "prefer_ipv4"
 	},
+	"http_clients": [
+		{
+			"tag": "direct-http"
+		}
+	],
 	"inbounds": [
 		{
-			"type": "trojan",
 			"tag": "trojan",
+			"type": "trojan",
+			"tls": {
+				"enabled": false
+			},
 			"listen": "127.0.0.1",
 			"listen_port": 30000,
-			"sniff": true,
-			"sniff_override_destination": true,
 			"users": [
 				{
 					"password": "UUID"
 				}
 			],
-			"tls": {
-				"enabled": false
-			},
 			"transport": {
-				"path": "/UUID-tr",
-				"type": "ws"
+				"type": "ws",
+				"path": "/UUID-tr"
 			}
 		},
 		{
-			"type": "vless",
 			"tag": "vless",
+			"type": "vless",
+			"tls": {
+				"enabled": false
+			},
 			"listen": "127.0.0.1",
 			"listen_port": 20000,
-			"sniff": true,
-			"sniff_override_destination": true,
 			"users": [
 				{
 					"name": "abbas",
@@ -68,33 +72,28 @@
 					"flow": ""
 				}
 			],
-			"tls": {
-				"enabled": false
-			},
 			"transport": {
-				"path": "/UUID-vl",
-				"type": "ws"
+				"type": "ws",
+				"path": "/UUID-vl"
 			}
 		},
 		{
-			"type": "vmess",
 			"tag": "vmess",
+			"type": "vmess",
+			"tls": {
+				"enabled": false
+			},
 			"listen": "127.0.0.1",
 			"listen_port": 10000,
-			"sniff": true,
-			"sniff_override_destination": true,
 			"users": [
 				{
 					"name": "abbas",
 					"uuid": "UUID"
 				}
 			],
-			"tls": {
-				"enabled": false
-			},
 			"transport": {
-				"path": "/UUID-vm",
-				"type": "ws"
+				"type": "ws",
+				"path": "/UUID-vm"
 			}
 		}
 	],
@@ -109,34 +108,29 @@
 		}
 	],
 	"route": {
-		"auto_detect_interface": false,
-		"default_domain_resolver": {
-			"server": "dns_resolver",
-			"strategy": "ipv4_only"
-		},
 		"rules": [
 			{
 				"action": "sniff"
 			},
 			{
-				"protocol": "dns",
-				"action": "hijack-dns"
+				"action": "hijack-dns",
+				"protocol": "dns"
 			},
 			{
-				"ip_is_private": true,
-				"action": "reject"
+				"action": "reject",
+				"ip_is_private": true
 			},
 			{
-				"rule_set": "geoip-ir",
-				"action": "reject"
+				"action": "reject",
+				"rule_set": "geoip-ir"
 			},
 			{
-				"rule_set": "geosite-ir",
-				"action": "reject"
+				"action": "reject",
+				"rule_set": "geosite-ir"
 			},
 			{
-				"domain_suffix": ".ir",
-				"action": "reject"
+				"action": "reject",
+				"domain_suffix": ".ir"
 			},
 			{
 				"inbound": [
@@ -147,20 +141,26 @@
 				"outbound": "direct"
 			}
 		],
+		"auto_detect_interface": false,
+		"default_domain_resolver": {
+			"server": "dns_resolver",
+			"strategy": "ipv4_only"
+		},
+		"default_http_client": "direct-http",
 		"rule_set": [
 			{
 				"tag": "geoip-ir",
 				"type": "remote",
 				"format": "binary",
 				"url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-ir.srs",
-				"download_detour": "direct"
+				"http_client": "direct-http"
 			},
 			{
 				"tag": "geosite-ir",
 				"type": "remote",
 				"format": "binary",
 				"url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ir.srs",
-				"download_detour": "direct"
+				"http_client": "direct-http"
 			}
 		]
 	},
