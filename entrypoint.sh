@@ -7,7 +7,7 @@ die() {
 }
 
 # The JSON templates use http_clients / default_http_client, which need
-# 1.14.0 or newer.
+# sing-box 1.14.0 or newer.
 MIN_VER="1.14.0"
 
 # version_at_least VERSION: true when VERSION >= MIN_VER.
@@ -156,10 +156,6 @@ ${trojan_grpc}
 
 ----------------------------------------------------------------
 use cat log to print configs
-
-EOF
-
-cat log to print configs
 
 EOF
 
