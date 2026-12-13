@@ -121,41 +121,45 @@ if [ -z "$JDOMAIN" ]; then
   JDOMAIN=$(curl -s4m6 ip.sb -k)
 fi
 
-vmess="vmess://$(echo -n "\
-{\
-\"v\": \"2\",\
-\"ps\": \"vmess_${JDOMAIN}\",\
-\"add\": \"${JDOMAIN}\",\
-\"port\": \"443\",\
-\"id\": \"$UUID\",\
-\"aid\": \"0\",\
-\"net\": \"ws\",\
-\"type\": \"none\",\
-\"host\": \"${JDOMAIN}\",\
-\"path\": \"/$UUID-vm\",\
-\"tls\": \"tls\",\
-\"sni\": \"${JDOMAIN}\"\
-}"\
-    | base64 -w 0)"
-vless="vless://${UUID}@${JDOMAIN}:443?encryption=none&security=tls&sni=$JDOMAIN&type=ws&host=${JDOMAIN}&path=/$UUID-vl#vless-${JDOMAIN}"
-trojan="trojan://${UUID}@${JDOMAIN}:443?security=tls&type=ws&host=${JDOMAIN}&path=/$UUID-tr&sni=$JDOMAIN#trojan-${JDOMAIN}"
+vless_ws="vless://${UUID}@${JDOMAIN}:443?encryption=none&security=tls&sni=$JDOMAIN&type=ws&host=${JDOMAIN}&path=/$UUID-vl#vless-ws-${JDOMAIN}"
+vless_hu="vless://${UUID}@${JDOMAIN}:443?encryption=none&security=tls&sni=$JDOMAIN&type=httpupgrade&host=${JDOMAIN}&path=%2F$UUID-vl-hu#vless-httpupgrade-${JDOMAIN}"
+vless_grpc="vless://${UUID}@${JDOMAIN}:443?encryption=none&security=tls&sni=$JDOMAIN&type=grpc&serviceName=$UUID-vl-grpc&mode=gun&alpn=h2#vless-grpc-${JDOMAIN}"
+trojan_ws="trojan://${UUID}@${JDOMAIN}:443?security=tls&type=ws&host=${JDOMAIN}&path=/$UUID-tr&sni=$JDOMAIN#trojan-ws-${JDOMAIN}"
+trojan_hu="trojan://${UUID}@${JDOMAIN}:443?security=tls&type=httpupgrade&host=${JDOMAIN}&path=%2F$UUID-tr-hu&sni=$JDOMAIN#trojan-httpupgrade-${JDOMAIN}"
+trojan_grpc="trojan://${UUID}@${JDOMAIN}:443?security=tls&type=grpc&serviceName=$UUID-tr-grpc&mode=gun&alpn=h2&sni=$JDOMAIN#trojan-grpc-${JDOMAIN}"
 
 cat > log << EOF
 Normal configs:
 ----------------------------------------------------------------
-Vmess+ws+tls
-${vmess}
+Vless+ws+tls
+${vless_ws}
 
 ----------------------------------------------------------------
-Vless+ws+tls
-${vless}
+Vless+httpupgrade+tls
+${vless_hu}
+
+----------------------------------------------------------------
+Vless+grpc+tls
+${vless_grpc}
 
 ----------------------------------------------------------------
 Trojan+ws+tls
-${trojan}
+${trojan_ws}
+
+----------------------------------------------------------------
+Trojan+httpupgrade+tls
+${trojan_hu}
+
+----------------------------------------------------------------
+Trojan+grpc+tls
+${trojan_grpc}
 
 ----------------------------------------------------------------
 use cat log to print configs
+
+EOF
+
+cat log to print configs
 
 EOF
 

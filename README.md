@@ -6,21 +6,32 @@ Sing-Box + NGINX
 - General Variables:
 
    * UUID = UUID - for example use an online UUID generator (mandatory)
-   * VER = sing-box Core version (optional)
-   * CORE_URL = sing-box Core URL - if set, VER must be set correctly (optional)
+   * VER = sing-box Core version, minimum 1.14.0 (optional, latest if empty)
+   * CORE_URL = sing-box Core URL - if set, the core is downloaded from this URL only and VER is ignored; use it when the server cannot reach GitHub (optional)
    * JDOMAIN = Joined DOMAIN for config generation (optional)
-   
+
 - Only for deployment in Iran:
 
    * IRAN_ACCESS = If "true", script removes all Iran related rules that block access from Iran (optional)
    * IRAN_DNS_RESOLVER = set an Iranian DNS for resolver (optional)
    * IRAN_DNS_ALL = set an Iranian DNS for all connections (optional)
 
-   
 
 
 ### Configs:
 use `cat log` to print configs.
+
+Generated configs (all over TLS, behind CDN / a reverse proxy):
+
+* VLESS + WebSocket
+* VLESS + HTTPUpgrade
+* VLESS + gRPC
+* Trojan + WebSocket
+* Trojan + HTTPUpgrade
+* Trojan + gRPC
+
+For the gRPC configs, enable gRPC in CDN (Network settings) and
+make sure HTTP/2 reaches the origin.
 
 
 
