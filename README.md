@@ -8,6 +8,8 @@ Sing-Box + NGINX
    * UUID = UUID - for example use an online UUID generator (mandatory)
    * VER = sing-box Core version, minimum 1.14.0 (optional, latest if empty)
    * CORE_URL = sing-box Core URL - if set, the core is downloaded from this URL only and VER is ignored; use it when the server cannot reach GitHub (optional)
+   * XVER = Xray Core version, minimum 25.1.1 (optional, latest if empty)
+   * XRAY_URL = Xray Core URL - if set, the core is downloaded from this URL only and XVER is ignored (optional)
    * JDOMAIN = Joined DOMAIN for config generation (optional)
 
 - Only for deployment in Iran:
@@ -21,17 +23,14 @@ Sing-Box + NGINX
 ### Configs:
 use `cat log` to print configs.
 
-Generated configs (all over TLS, behind CDN / a reverse proxy):
+Generated configs (all over TLS, behind Cloudflare / a reverse proxy):
 
-* VLESS + WebSocket
-* VLESS + HTTPUpgrade
-* VLESS + gRPC
-* Trojan + WebSocket
-* Trojan + HTTPUpgrade
-* Trojan + gRPC
+* VLESS + XHTTP packet-up (Xray core)
+* Trojan + XHTTP packet-up (Xray core)
+* VLESS + WebSocket (sing-box core, fallback)
+* Trojan + WebSocket (sing-box core, fallback)
 
-For the gRPC configs, enable gRPC in CDN (Network settings) and
-make sure HTTP/2 reaches the origin.
+XHTTP needs an Xray-based client (for example v2rayNG or Happ).
 
 
 

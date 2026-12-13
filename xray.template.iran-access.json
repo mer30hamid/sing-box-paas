@@ -1,0 +1,104 @@
+{
+	"log": {
+		"loglevel": "warning"
+	},
+	"dns": {
+		"servers": [
+			"IRAN_DNS_ALL",
+			"IRAN_DNS_RESOLVER"
+		],
+		"queryStrategy": "UseIPv4"
+	},
+	"inbounds": [
+		{
+			"tag": "vless-xhttp",
+			"listen": "127.0.0.1",
+			"port": 20003,
+			"protocol": "vless",
+			"settings": {
+				"clients": [
+					{
+						"id": "UUID",
+						"email": "abbas"
+					}
+				],
+				"decryption": "none"
+			},
+			"streamSettings": {
+				"network": "xhttp",
+				"security": "none",
+				"xhttpSettings": {
+					"path": "/UUID-vl-xh",
+					"mode": "packet-up"
+				}
+			},
+			"sniffing": {
+				"enabled": true,
+				"destOverride": [
+					"http",
+					"tls",
+					"quic"
+				],
+				"routeOnly": true
+			}
+		},
+		{
+			"tag": "trojan-xhttp",
+			"listen": "127.0.0.1",
+			"port": 30003,
+			"protocol": "trojan",
+			"settings": {
+				"clients": [
+					{
+						"password": "UUID",
+						"email": "abbas"
+					}
+				]
+			},
+			"streamSettings": {
+				"network": "xhttp",
+				"security": "none",
+				"xhttpSettings": {
+					"path": "/UUID-tr-xh",
+					"mode": "packet-up"
+				}
+			},
+			"sniffing": {
+				"enabled": true,
+				"destOverride": [
+					"http",
+					"tls",
+					"quic"
+				],
+				"routeOnly": true
+			}
+		}
+	],
+	"outbounds": [
+		{
+			"tag": "direct",
+			"protocol": "freedom",
+			"streamSettings": {
+				"sockopt": {
+					"domainStrategy": "UseIPv4"
+				}
+			}
+		},
+		{
+			"tag": "block",
+			"protocol": "blackhole"
+		}
+	],
+	"routing": {
+		"domainStrategy": "IPIfNonMatch",
+		"rules": [
+			{
+				"type": "field",
+				"ip": [
+					"geoip:private"
+				],
+				"outboundTag": "block"
+			}
+		]
+	}
+}

@@ -5,16 +5,18 @@ services:
     #   context: https://github.com/mer30hamid/sing-box-paas.git
     # Build from local directory:
     build:
-      context: .
+       context: .
     # image: mer30hamid/sing-box-paas
     container_name: sing-box-paas
     restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
-      UUID: "9efc7344-6e05-496b-a7b9-32a77d944cb7"
-      VER: "1.14.9"  # minimum 1.14.0
-      # CORE_URL: "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64-musl.tar.gz"
+      UUID: "9efc7344-6e05-496b-a7b9-32a77d944cb7" # Put your UUID here, if you don't have one, you can generate it from https://www.uuidgenerator.net/
+      # VER: "1.14.9"  # minimum 1.14.0
+      # XVER: "26.11.9" # minimum 25.1.1
+      # XRAY_URL: "https://example.com/Xray-linux-64.zip"
+      # CORE_URL: "https://example.com/sing-box-linux-amd64-musl.tar.gz"
       # JDOMAIN: "example.com"
       # IRAN_ACCESS: "true"
       # IRAN_DNS_RESOLVER: "178.22.122.100"

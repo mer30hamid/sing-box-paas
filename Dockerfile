@@ -5,10 +5,12 @@ EXPOSE 8080
 COPY entrypoint.sh /
 COPY config.template.json /config.template.json
 COPY config.template.iran-access.json /config.template.iran-access.json
+COPY xray.template.json /xray.template.json
+COPY xray.template.iran-access.json /xray.template.iran-access.json
 COPY nginx.template.conf /
 RUN mkdir -p /usr/share/nginx/html && \
     apk update && \
-    apk add curl wget bash --no-cache && \
+    apk add curl wget bash unzip --no-cache && \
     chmod a+x ./entrypoint.sh
 COPY index.html /usr/share/nginx/html/
 

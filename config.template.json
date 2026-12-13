@@ -25,11 +25,7 @@
 				"server": "dns_all",
 				"inbound": [
 					"vless",
-					"vless-httpupgrade",
-					"vless-grpc",
-					"trojan",
-					"trojan-httpupgrade",
-					"trojan-grpc"
+					"trojan"
 				]
 			}
 		],
@@ -63,46 +59,6 @@
 			}
 		},
 		{
-			"tag": "vless-httpupgrade",
-			"type": "vless",
-			"tls": {
-				"enabled": false
-			},
-			"listen": "127.0.0.1",
-			"listen_port": 20001,
-			"users": [
-				{
-					"name": "abbas",
-					"uuid": "UUID",
-					"flow": ""
-				}
-			],
-			"transport": {
-				"type": "httpupgrade",
-				"path": "/UUID-vl-hu"
-			}
-		},
-		{
-			"tag": "vless-grpc",
-			"type": "vless",
-			"tls": {
-				"enabled": false
-			},
-			"listen": "127.0.0.1",
-			"listen_port": 20002,
-			"users": [
-				{
-					"name": "abbas",
-					"uuid": "UUID",
-					"flow": ""
-				}
-			],
-			"transport": {
-				"type": "grpc",
-				"service_name": "UUID-vl-grpc"
-			}
-		},
-		{
 			"tag": "trojan",
 			"type": "trojan",
 			"tls": {
@@ -118,42 +74,6 @@
 			"transport": {
 				"type": "ws",
 				"path": "/UUID-tr"
-			}
-		},
-		{
-			"tag": "trojan-httpupgrade",
-			"type": "trojan",
-			"tls": {
-				"enabled": false
-			},
-			"listen": "127.0.0.1",
-			"listen_port": 30001,
-			"users": [
-				{
-					"password": "UUID"
-				}
-			],
-			"transport": {
-				"type": "httpupgrade",
-				"path": "/UUID-tr-hu"
-			}
-		},
-		{
-			"tag": "trojan-grpc",
-			"type": "trojan",
-			"tls": {
-				"enabled": false
-			},
-			"listen": "127.0.0.1",
-			"listen_port": 30002,
-			"users": [
-				{
-					"password": "UUID"
-				}
-			],
-			"transport": {
-				"type": "grpc",
-				"service_name": "UUID-tr-grpc"
 			}
 		}
 	],
@@ -195,11 +115,7 @@
 			{
 				"inbound": [
 					"vless",
-					"vless-httpupgrade",
-					"vless-grpc",
-					"trojan",
-					"trojan-httpupgrade",
-					"trojan-grpc"
+					"trojan"
 				],
 				"outbound": "direct"
 			}
